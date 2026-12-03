@@ -23,8 +23,7 @@ async function verifyTurnstile(token, secret, ip) {
   return result.success === true;
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export async function handleContact(request, env) {
   const contentType = request.headers.get('content-type') || '';
   let input;
 
@@ -91,8 +90,4 @@ export async function onRequestPost(context) {
   }
 
   return json({ ok: true });
-}
-
-export function onRequestGet() {
-  return json({ error: 'Method not allowed.' }, 405);
 }

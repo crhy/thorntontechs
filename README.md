@@ -1,27 +1,27 @@
 # Thornton Techs website
 
-A fast, static, Cloudflare Pages site with a Pages Function for contact-form delivery.
+A fast Cloudflare Worker site using Static Assets, with a Worker endpoint for contact-form delivery.
 
 ## Preview locally
 
 From this directory, run any static server, for example:
 
 ```sh
-python3 -m http.server 8080
+python3 -m http.server 8080 --directory public
 ```
 
-The contact form only runs through the Cloudflare Pages runtime. Preview the full site with Wrangler:
+The contact form only runs through the Cloudflare Workers runtime. Preview the full site with Wrangler:
 
 ```sh
-npx wrangler pages dev .
+npx wrangler dev
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
 1. Push this directory to a Git repository.
-2. In Cloudflare, create a Pages project connected to the repository.
-3. Leave the build command empty and set the output directory to `.`.
-4. Deploy and review the generated `thorntontechs.pages.dev` preview before changing DNS.
+2. In **Workers & Pages**, choose **Create application**, import the repository, and use the project name `thorntontechs`.
+3. Leave the build command empty and keep the deploy command as `npx wrangler deploy`.
+4. Deploy and review the generated `thorntontechs.<account-subdomain>.workers.dev` site before changing DNS.
 5. Add the custom domains `thorntontechs.com` and `www.thorntontechs.com`.
 6. In **Settings → Variables and Secrets**, add:
    - `RESEND_API_KEY` — a Resend API key.
@@ -32,7 +32,7 @@ npx wrangler pages dev .
 Deploy from the command line instead with:
 
 ```sh
-npx wrangler pages deploy . --project-name thorntontechs
+npx wrangler deploy
 ```
 
 ## DNS cutover checklist
@@ -44,7 +44,7 @@ Before changing nameservers:
 1. Export or screenshot the complete GoDaddy DNS zone, including any subdomains not visible from public apex lookups.
 2. Add `thorntontechs.com` to Cloudflare and confirm that all existing mail records were imported. Preserve the five Google Workspace MX records exactly.
 3. Add Resend's verification records without replacing the Google MX records.
-4. Test the Pages preview and contact form.
+4. Test the Workers preview and contact form.
 5. At the registrar, replace the two GoDaddy nameservers with the two nameservers assigned by Cloudflare.
 6. After Cloudflare marks the zone active, test the apex, `www`, mail delivery, redirects, HTTPS, and the contact form.
 
@@ -63,4 +63,4 @@ The endpoint supports Cloudflare Turnstile when `TURNSTILE_SECRET_KEY` is presen
 - Display type: Manrope
 - Technical accents: DM Mono
 
-The custom monogram in `assets/logo-mark.svg` combines two Ts with a simple network diagram.
+The custom monogram in `public/assets/logo-mark.svg` combines two Ts with a simple network diagram.

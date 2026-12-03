@@ -29,7 +29,7 @@ Thornton Techs turns infrastructure from a source of anxiety into a dependable, 
 - Manrope: primary display and body type.
 - DM Mono: system labels, metadata, and technical accents.
 
-The network monogram in `assets/logo-mark.svg` joins two Ts into a connected system. Keep clear space around it equal to at least one quarter of the mark's width. Use the supplied dark-tile version on both light and dark backgrounds; do not recolor individual nodes or add effects.
+The network monogram in `public/assets/logo-mark.svg` joins two Ts into a connected system. Keep clear space around it equal to at least one quarter of the mark's width. Use the supplied dark-tile version on both light and dark backgrounds; do not recolor individual nodes or add effects.
 
 ## Imagery and motion
 
