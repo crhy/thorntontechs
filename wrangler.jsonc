@@ -3,6 +3,9 @@
   "name": "thorntontechs",
   "main": "./src/index.js",
   "compatibility_date": "2026-12-03",
+  "vars": {
+    "CONTACT_TO_EMAIL": "rhy@leperkhanz.com"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
