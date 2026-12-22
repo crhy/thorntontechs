@@ -64,3 +64,18 @@ The endpoint supports Cloudflare Turnstile when `TURNSTILE_SECRET_KEY` is presen
 - Technical accents: DM Mono
 
 The custom monogram in `public/assets/logo-mark.svg` combines two Ts with a simple network diagram.
+
+## Tests
+
+```sh
+node --test test/*.test.mjs
+```
+
+They cover the contact endpoint (invalid JSON, wrong field types, required fields, honeypot, JSON and form posts)
+with the network stubbed: no email is sent.
+
+## Suggested next steps
+
+- Run the tests in a GitHub Action before Cloudflare deploys `main`.
+- Add a Cloudflare rate-limiting rule for the contact endpoint; Turnstile alone does not limit repeated valid posts.
+- Set a timeout on the Turnstile and Resend requests so a slow provider cannot hold the form open.

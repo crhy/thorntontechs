@@ -10,6 +10,16 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 const clean = (value, max) => String(value || '').trim().slice(0, max);
 const cleanLine = (value, max) => clean(value, max).replace(/[\r\n]+/g, ' ');
 
+const TEXT_FIELDS = [
+  'companyWebsite', 'firstName', 'lastName', 'email', 'organization', 'message', 'cf-turnstile-response'
+];
+
+// A JSON object whose text fields are strings (or absent). null, arrays, primitives and nested
+// values are rejected here instead of throwing or turning into "[object Object]" in an email.
+const isValidEnvelope = (input) =>
+  input !== null && typeof input === 'object' && !Array.isArray(input) &&
+  TEXT_FIELDS.every((name) => input[name] === undefined || input[name] === null || typeof input[name] === 'string');
+
 async function verifyTurnstile(token, secret, ip) {
   const form = new FormData();
   form.append('secret', secret);
@@ -34,6 +44,7 @@ export async function handleContact(request, env) {
   } catch {
     return json({ error: 'Invalid form submission.' }, 400);
   }
+  if (!isValidEnvelope(input)) return json({ error: 'Invalid form submission.' }, 400);
 
   if (clean(input.companyWebsite, 200)) return json({ ok: true });
 
